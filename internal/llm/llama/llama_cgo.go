@@ -37,12 +37,16 @@ func loadModel(path string) (llamaModel, error) {
 	}, nil
 }
 
-func createContext(model llamaModel) (llamaContext, error) {
+func createContext(model llamaModel, contextSize uint32) (llamaContext, error) {
 	if model.ptr == 0 {
 		return llamaContext{}, fmt.Errorf("llama: invalid model")
 	}
 
 	params := C.llama_context_default_params()
+	params.n_ctx = C.uint32_t(contextSize)
+	if contextSize > 0 && contextSize > uint32(params.n_batch) {
+		params.n_batch = C.uint32_t(contextSize)
+	}
 
 	ctx := C.llama_init_from_model(
 		(*C.struct_llama_model)(unsafe.Pointer(model.ptr)),
@@ -114,7 +118,7 @@ func generate(
 	llamaCtx llamaContext,
 	chatTemplate string,
 	rawPrompt bool,
-	req llm.GenerateRequest,
+	req llm.Request,
 ) (string, error) {
 	if model.ptr == 0 || llamaCtx.ptr == 0 {
 		return "", fmt.Errorf("llama: engine is not initialized")

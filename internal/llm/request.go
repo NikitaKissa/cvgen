@@ -13,7 +13,7 @@ type Message struct {
 	Content string
 }
 
-type GenerateRequest struct {
+type Request struct {
 	Messages    []Message
 	Prompt      string
 	MaxTokens   int
@@ -25,8 +25,8 @@ const (
 	DefaultTemperature = 0.7
 )
 
-func DefaultRequest(prompt string) GenerateRequest {
-	return GenerateRequest{
+func DefaultRequest(prompt string) Request {
+	return Request{
 		Prompt:      prompt,
 		MaxTokens:   DefaultMaxTokens,
 		Temperature: DefaultTemperature,

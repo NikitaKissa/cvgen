@@ -3,6 +3,7 @@ package llama
 import (
 	"context"
 	"fmt"
+	"strings"
 	"sync"
 
 	"github.com/NikitaKissa/cvgen/internal/llm"
@@ -14,6 +15,7 @@ type Llama struct {
 	modelPath    string
 	chatTemplate string
 	rawPrompt    bool
+	contextSize  uint32
 
 	model llamaModel
 	ctx   llamaContext
@@ -47,6 +49,12 @@ func WithRawPrompt() Option {
 	}
 }
 
+func WithContextSize(tokens uint32) Option {
+	return func(l *Llama) {
+		l.contextSize = tokens
+	}
+}
+
 func New(options ...Option) llm.Engine {
 	l := &Llama{}
 	for _, option := range options {
@@ -75,7 +83,7 @@ func (l *Llama) LoadModel(ctx context.Context, path string) error {
 		return err
 	}
 
-	llamaCtx, err := createContext(model)
+	llamaCtx, err := createContext(model, l.contextSize)
 	if err != nil {
 		freeModel(model)
 		return err
@@ -88,19 +96,23 @@ func (l *Llama) LoadModel(ctx context.Context, path string) error {
 	return nil
 }
 
-func (l *Llama) Generate(ctx context.Context, req llm.GenerateRequest) (string, error) {
+func (l *Llama) Generate(ctx context.Context, req llm.Request) (llm.Response, error) {
 	l.mu.Lock()
 	defer l.mu.Unlock()
 
 	if l.closed {
-		return "", fmt.Errorf("llama: engine is closed")
+		return llm.Response{}, fmt.Errorf("llama: engine is closed")
 	}
 
 	if l.model.ptr == 0 {
-		return "", fmt.Errorf("llama: model is not loaded")
+		return llm.Response{}, fmt.Errorf("llama: model is not loaded")
 	}
 
-	return generate(ctx, l.model, l.ctx, l.chatTemplate, l.rawPrompt, req)
+	output, err := generate(ctx, l.model, l.ctx, l.chatTemplate, l.rawPrompt, req)
+	if err != nil {
+		return llm.Response{}, err
+	}
+	return responseFromString(output), nil
 }
 
 func (l *Llama) Close() error {
@@ -124,4 +136,36 @@ func (l *Llama) Close() error {
 	l.closed = true
 
 	return nil
+}
+
+func responseFromString(raw string) llm.Response {
+	const (
+		openTag  = "<think>"
+		closeTag = "</think>"
+	)
+
+	startIdx := strings.Index(raw, openTag)
+	if startIdx == -1 {
+		return llm.Response{
+			Answer: strings.TrimSpace(raw),
+		}
+	}
+
+	contentStart := startIdx + len(openTag)
+	endIdx := strings.Index(raw[contentStart:], closeTag)
+	if endIdx == -1 {
+		return llm.Response{
+			Reasoning: strings.TrimSpace(raw[contentStart:]),
+		}
+	}
+
+	absEndIdx := contentStart + endIdx
+	reasoning := strings.TrimSpace(raw[contentStart:absEndIdx])
+	answer := strings.TrimSpace(raw[absEndIdx+len(closeTag):])
+
+	return llm.Response{
+		Reasoning: reasoning,
+		Answer:    answer,
+	}
+
 }

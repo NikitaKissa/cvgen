@@ -13,7 +13,7 @@ import (
 
 func main() {
 	ctx := context.Background()
-	gpt := llama.New()
+	gpt := llama.New(llama.WithContextSize(9000))
 	defer gpt.Close()
 
 	fmt.Println("Loading model...")
@@ -27,9 +27,11 @@ func main() {
 
 	start := time.Now()
 
-	err = aigenerate.Run(
+	exJson := ai.ExampleJson
+
+	_, err = aigenerate.Run(
 		ctx,
-		"resume",
+		exJson,
 		ai.Vacancy{
 			Position: "Frontend dev",
 			Company:  "INTERIA",
