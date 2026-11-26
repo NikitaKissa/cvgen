@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	_ "embed"
 	"fmt"
 	"time"
 
@@ -11,9 +12,12 @@ import (
 	"github.com/NikitaKissa/cvgen/internal/llm/llama"
 )
 
+//go:embed cv.json
+var CvJson string
+
 func main() {
 	ctx := context.Background()
-	gpt := llama.New(llama.WithContextSize(9000))
+	gpt := llama.New(llama.WithContextSize(10000))
 	defer gpt.Close()
 
 	fmt.Println("Loading model...")
@@ -27,11 +31,9 @@ func main() {
 
 	start := time.Now()
 
-	exJson := ai.ExampleJson
-
 	_, err = aigenerate.Run(
 		ctx,
-		exJson,
+		CvJson,
 		ai.Vacancy{
 			Position: "Frontend dev",
 			Company:  "INTERIA",

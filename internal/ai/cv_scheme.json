@@ -1,0 +1,60 @@
+{
+  "basics": {
+    "full_name": "string. FROZEN: candidate's full name, copy exactly",
+    "position": "string. EDITABLE: professional title, align with the target role only if it truthfully fits the candidate, do not raise seniority",
+    "description": "string. EDITABLE: 2-3 sentences (max ~60 words) about the candidate, tailored to the job, uses the most important supported keywords",
+    "email": "string or null. FROZEN: copy exactly, keep null if absent",
+    "phone": "string or null. FROZEN: copy exactly, keep null if absent",
+    "links": {
+      "LinkedIn": "string, URL. FROZEN: label is free text (LinkedIn, GitHub, Credly, ...), copy every label and URL exactly, do not add or remove links"
+    }
+  },
+  "education": [
+    {
+      "institution": "string. FROZEN: copy exactly",
+      "institution_website": "string, URL, or null. FROZEN: copy exactly",
+      "field_of_study": "string. FROZEN: copy exactly",
+      "description": "string or null. EDITABLE: slightly rephrase to fit the job, keep null if the original is null",
+      "from": "string, format YYYY-MM. FROZEN: copy exactly",
+      "to": "string, format YYYY-MM, or null. FROZEN: copy exactly, null or omitted means ongoing (Present)"
+    }
+  ],
+  "experience": [
+    {
+      "company": "string. FROZEN: copy exactly",
+      "company_website": "string, URL, or null. FROZEN: copy exactly",
+      "position": "string. FROZEN: job title, copy exactly",
+      "description": "string or null. EDITABLE: rephrase to emphasize job-relevant work, similar length, no invented facts, keep null if the original is null",
+      "stack": ["string. EDITABLE: only reorder, relevant technologies first, do not add or remove items"],
+      "from": "string, format YYYY-MM. FROZEN: copy exactly",
+      "to": "string, format YYYY-MM, or null. FROZEN: copy exactly, null or omitted means ongoing (Present)"
+    }
+  ],
+  "skill_groups": [
+    {
+      "name": "string. EDITABLE: free group name (not limited to Hard skills or Soft skills), groups may be renamed, merged, split or added for better grouping",
+      "skills": ["string. EDITABLE: most relevant first, irrelevant ones may be removed, wording may match the job only if the candidate already has the skill, never add unsupported skills"]
+    }
+  ],
+  "certificates": [
+    {
+      "name": "string. FROZEN: copy exactly",
+      "issuer": "string. FROZEN: copy exactly",
+      "url": "string, URL. FROZEN: copy exactly"
+    }
+  ],
+  "projects": [
+    {
+      "name": "string. FROZEN: copy exactly",
+      "description": "string or null. EDITABLE: rephrase to fit the job, no invented facts, keep null or omitted if the original has none",
+      "url": "string, URL. FROZEN: copy exactly"
+    }
+  ],
+  "languages": [
+    {
+      "name": "string. EDITABLE: translate the language name into the output language",
+      "proficiency": "string. EDITABLE: translate words like Native or Fluent into the output language, keep level codes like B2 unchanged"
+    }
+  ],
+  "clause": "string or null. FROZEN: legal consent text, copy exactly, never translate, keep null if absent"
+}

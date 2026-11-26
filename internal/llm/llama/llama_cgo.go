@@ -19,7 +19,7 @@ import (
 	"github.com/NikitaKissa/cvgen/internal/llm"
 )
 
-const maxGeneratedTokens = 512
+const maxGeneratedTokens = 2048
 
 func loadModel(path string) (llamaModel, error) {
 	cPath := C.CString(path)

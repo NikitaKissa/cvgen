@@ -1,0 +1,128 @@
+{
+    "basics":{
+        "photo": "/home/nikita/documents/cv/resources/photo.jpeg",
+        "full_name": "Mykyta Kissa",
+        "position": "Junior Backend Developer | Go",
+        "description": "Backend Developer focused on Go with hands-on experience building backend applications and 1 year of commercial software development experience. Proficient in Go, REST, gRPC, PostgreSQL, Docker, and concurrent programming. Strong foundation in client-server architecture and software engineering, supported by practical backend projects and experience developing production-oriented web applications.",
+        "email": "mkissa08@gmail.com",
+        "phone": "+48579232002",
+        "links": {
+            "LinkedIn": "http://www.linkedin.com/in/mykyta-kissa-684aa833a",
+            "Credly": "https://www.credly.com/users/mykyta-kissa"
+        }
+
+    },
+    "education": [
+        {
+            "institution": "Elektroniczne Zakady Naukowe",
+            "institution_website": "https://ezn.edu.pl",
+            "field_of_study": "Computer science",
+            "description": "Technical secondary school specializing in computer science, programming, electronics, automation, and mechatronics. Ranked 1st in Wrocław and 16th nationally among technical schools in the 2025 Perspektywy ranking.",
+            "from": "2023-09",
+            "to": "2028-06"
+        }
+    ],
+    "experience": [
+        {
+            "company": "Korbank S.A.",
+            "company_website": "https://korbank.pl",
+            "position": "Intern",
+            "description": "Worked with computer networks and virtualization systems, as well as participated in on-site network installations and infrastructure setup.",
+            "stack": ["Linux", "Proxmox", "Computer networks"],
+            "from": "2026-03",
+            "to": "2026-04"
+        },
+        {
+            "company": "Letiko",
+            "company_website": "https://letiko.com",
+            "position": "Frontend developer",
+            "description": "Developed core functionality for CarAssistant CRM, a platform for automotive service management. Contributed to evolving the product from an early-stage MVP toward a production-ready platform over a 10-month development cycle. Built dashboards, onboarding flows, reporting tools, notifications, and complex form-based workflows for service stations. Collaborated closely with backend developers and contributed to feature development in a fast-paced startup environment with evolving requirements.",
+            "stack": ["Nuxt 3", "TypeScript", "Tailwind CSS", "REST APIs"],
+            "from": "2025-08",
+            "to": "2026-08"
+        }
+    ],
+    "skill_groups": [
+        {
+            "name": "Hard skills",
+            "skills": [
+                "Go",
+                "REST, gRPC",
+                "PostgreSQL, SQL",
+                "Concurrency, Goroutines, Channels",
+                "HTTP, API Design",
+                "Unit & Integration Testing",
+                "Git",
+                "Docker",
+                "Linux Administration",
+                "Data Structures & Algorithms",
+                "TypeScript, Vue.js, Nuxt, React"
+            ]
+        },
+        {
+            "name": "Soft skills",
+            "skills": [
+                "Teamwork",
+                "Problem solving",
+                "Time management",
+                "Communication",
+                "Adaptability",
+                "Attention to detail",
+                "Self-learning"
+            ]
+        }
+    ],
+    "certificates": [
+        {
+            "name": "CCNA: Switching, Routing, and Wireless Essentials",
+            "issuer": "Cisco",
+            "url": "https://www.credly.com/badges/b5d6a038-929e-4a88-b5fd-abd5d1afaf02/public_url"
+        },
+        {
+            "name": "CCNA: Introduction to Networks",
+            "issuer": "Cisco",
+            "url": "https://www.credly.com/badges/9f04cc78-305f-4b95-a64e-f9207e381010/public_url"
+        },
+        {
+            "name": "Introduction to Cybersecurity",
+            "issuer": "Cisco",
+            "url": "https://www.credly.com/badges/2beb23bf-3b1a-483b-89bc-9f0228e3d7e8/public_url"
+        },
+        {
+            "name": "FullStack Developer",
+            "issuer": "GENIUS space",
+            "url": "https://genius.space/crt-verify/?verify=709792be-3f23-4111-bb5b-e558ca0a9204"
+        }
+    ],
+    "projects": [
+        {
+            "name": "CVgen",
+            "description": "A Go-based CLI tool for automated generation of CVs from structured JSON data into reusable HTML templates. It is designed to streamline large-scale CV generation by separating resume content from presentation and enabling consistent, reproducible output. Built with Go and Cobra, with a focus on clean architecture, extensibility, and automation.",
+            "url": "https://github.com/NikitaKissa/cvgen"
+        },
+        {
+            "name": "CarAssistant CRM",
+            "description": "Developed and maintained core functionality of CarAssistant CRM using Nuxt, TypeScript, and REST APIs. Built dashboards, onboarding flows, reporting tools, notifications, and complex business workflows for automotive service stations. Worked closely with backend developers to integrate and validate API-driven functionality while contributing to the evolution of the product from MVP toward production readiness.",
+            "url": "https://carassistant.ai"
+        }
+    ],
+    "languages": [
+        {
+            "name": "Ukrainian",
+            "proficiency": "Native"
+        },
+        {
+            "name": "Russian",
+            "proficiency": "Native"
+        },
+        {
+            "name": "Polish",
+            "proficiency": "C1"
+        },
+        {
+            "name": "English",
+            "proficiency": "B2"
+        }
+    ],
+    "clause": "Wyrażam zgodę na przetwarzanie moich danych osobowych dla potrzeb niezbędnych do realizacji procesu rekrutacji zgodnie z Rozporządzeniem Parlamentu Europejskiego i Rady (UE) 2016/679 z dnia 27 kwietnia 2016 r. w sprawie ochrony osób fizycznych w związku z przetwarzaniem danych osobowych i w sprawie swobodnego przepływu takich danych oraz uchylenia dyrektywy 95/46/WE (RODO)."
+}

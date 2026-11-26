@@ -34,7 +34,8 @@ func Run(
 	// Generation HTML from JSON
 	model, err := input.LoadFromString(jsonCV)
 	if err != nil {
-		return dialogue, fmt.Errorf("error during loading model: %w", err)
+		fmt.Println(dialogue.Stringify())
+		return dialogue, fmt.Errorf("error during parsing json: %w", err)
 	}
 
 	templateHTML, err := template.LoadTemplate(genOpts.TemplatePath)

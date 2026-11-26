@@ -59,7 +59,7 @@ Reminder: plain text only, and the last line must be the Keywords line.`
 
 	startTime := time.Now()
 	request := llm.Request{
-		MaxTokens:   2048,
+		MaxTokens:   4000,
 		Temperature: 0.5,
 
 		Messages: []llm.Message{

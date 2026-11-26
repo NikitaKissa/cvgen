@@ -9,14 +9,21 @@ import (
 	"github.com/NikitaKissa/cvgen/internal/llm"
 )
 
-// TODO: normally implement json schema for ai
-
-//go:embed example_cv.json
+//go:embed cv_scheme.json
 var ExampleJson string
 
 func (d *Dialogue) GenerateJSON(ctx context.Context, opts Options, keyWords string, resume string) (string, error) {
 	const (
 		systemPromptF = `You are an ATS optimization expert and a professional resume writer. You receive a job brief with keywords, a resume in JSON and the target JSON structure. You return the same resume tailored to this job, without changing any facts about the candidate.
+
+THINKING BUDGET
+Keep your reasoning short: at most about 200 words in total. Reasoning is only a quick plan, not a draft of the answer.
+Think in exactly these steps, one or two lines each:
+1. Pick the 5-8 most important job keywords that the resume really supports.
+2. Note important keywords that the resume does NOT support and must be skipped.
+3. For each editable field decide in one line what to emphasize: basics.position, basics.description, experience, projects, education, skill_groups.
+4. Stop thinking and write the JSON immediately.
+Do not write any part of the JSON during reasoning. Do not copy or quote the resume or the job brief during reasoning. Do not check the result more than once and do not reconsider decisions that are already made. If you are unsure about a detail, choose the safer and more conservative option and move on.
 
 LANGUAGE
 Every text value in the output JSON must be written in %s, even if the resume or the job brief is in another language. Translate values when needed.
@@ -68,7 +75,7 @@ Reminder: keep every JSON key, the key order and all frozen fields unchanged, an
 
 	startTime := time.Now()
 	request := llm.Request{
-		MaxTokens:   2048,
+		MaxTokens:   9000,
 		Temperature: 0.5,
 
 		Messages: []llm.Message{
